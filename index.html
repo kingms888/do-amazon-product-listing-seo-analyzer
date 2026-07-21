@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Amazon Listing SEO Analyzer | Amazon Keyword Tool & Product Optimization</title>
+  <meta name="description" content="Free Amazon listing SEO analyzer for sellers. Optimize bullet points, descriptions, and A+ content with smart keyword suggestions. Boost organic rankings.">
+  <meta name="keywords" content="amazon seo, listing analyzer, amazon keyword tool, product optimization, a+ content seo">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Amazon Product Listing SEO Analyzer">
+  <meta property="og:description" content="Analyze and improve your Amazon listing keywords instantly. Built for sellers who want better rankings.">
+  <meta property="og:type" content="website">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f4f7fb;
+      color: #1e2a3a;
+      padding: 1rem;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+      padding: 1.8rem 1.5rem;
+    }
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    h1 {
+      font-size: 1.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+    h1 small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #2c6b9e;
+      background: #e4edf7;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      margin-left: 0.5rem;
+    }
+    .subhead {
+      color: #3a4b5e;
+      margin-top: 0.2rem;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid #f7a822;
+      padding-left: 1rem;
+      font-size: 1rem;
+    }
+    .tool-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2eaf1;
+      border-radius: 20px;
+      padding: 1.5rem 1.2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+    .card-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    textarea, input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1px solid #cbdae6;
+      border-radius: 18px;
+      font-size: 1rem;
+      background: #fafcff;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+    textarea:focus, input:focus {
+      border-color: #1e6bb8;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(30,107,184,0.15);
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin: 1rem 0 0.5rem;
+    }
+    .btn {
+      background: #1e6bb8;
+      color: white;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 8px rgba(30,107,184,0.2);
+    }
+    .btn:hover {
+      background: #124a8a;
+      transform: scale(0.98);
+    }
+    .btn-secondary {
+      background: #e9edf2;
+      color: #1e2a3a;
+      box-shadow: none;
+    }
+    .btn-secondary:hover {
+      background: #d5dee8;
+    }
+    .badge {
+      background: #eef3f9;
+      padding: 0.25rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #1e6bb8;
+    }
+    .result-area {
+      background: #f7faff;
+      border-radius: 18px;
+      padding: 1.2rem;
+      margin-top: 1.2rem;
+      border: 1px solid #dce6f0;
+    }
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.7rem;
+      margin-top: 0.5rem;
+    }
+    .keyword-tag {
+      background: white;
+      border: 1px solid #cbdae6;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .keyword-tag strong {
+      color: #1e6bb8;
+    }
+    .metric-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2rem;
+      margin: 0.8rem 0;
+    }
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1a2c3f;
+    }
+    .metric-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #5a6f82;
+    }
+    .placeholder-ad {
+      background: #f0f4fa;
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      margin: 1.5rem 0 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px dashed #b8c9db;
+    }
+    .placeholder-ad span {
+      font-size: 0.9rem;
+      color: #2a4055;
+    }
+    .placeholder-ad .ad-badge {
+      background: #dce6f0;
+      padding: 0.2rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e3b5a;
+    }
+    .affiliate-section {
+      background: #fafdff;
+      border-radius: 20px;
+      padding: 1.2rem 1.2rem;
+      margin: 1.5rem 0 0.8rem;
+      border: 1px solid #dce6f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .affiliate-section h3 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+    .affiliate-links a {
+      display: inline-block;
+      background: #eef3f9;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      color: #1e6bb8;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin: 0.2rem 0.2rem;
+    }
+    .affiliate-links a:hover {
+      background: #dce6f0;
+    }
+    .privacy-note {
+      font-size: 0.75rem;
+      color: #5b6f82;
+      background: #eef3f9;
+      padding: 0.6rem 1rem;
+      border-radius: 60px;
+      margin-top: 1.8rem;
+      text-align: center;
+      border: 1px solid #dce6f0;
+    }
+    .footer-small {
+      margin-top: 1.2rem;
+      font-size: 0.75rem;
+      color: #5b6f82;
+      text-align: center;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #dce6f0;
+      margin: 1.2rem 0;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 1.2rem 1rem; }
+      h1 { font-size: 1.6rem; }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>
+      📦 Amazon Listing SEO Analyzer
+      <small>beta</small>
+    </h1>
+    <div class="subhead">
+      Paste your product bullet points & description → get keyword density & smart suggestions for better organic ranking.
+    </div>
+  </header>
+
+  <main class="tool-grid">
+    <!-- CORE TOOL -->
+    <section class="card" aria-label="Listing analyzer input">
+      <div class="card-title">
+        <span>🔍</span> Analyze your listing
+      </div>
+      <div>
+        <label for="listingInput" class="badge" style="margin-bottom:0.4rem; display:inline-block;">Paste bullet points / description</label>
+        <textarea id="listingInput" placeholder="Example: &#10;• Premium stainless steel water bottle&#10;• Double-wall vacuum insulation&#10;• BPA-free & leak-proof lid&#10;• 32oz large capacity for hiking&#10;• Keeps drinks cold 24h / hot 12h" rows="5"></textarea>
+        
+        <div class="flex-row">
+          <button class="btn" id="analyzeBtn">⚡ Analyze SEO</button>
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+        <p style="font-size:0.8rem; color:#4a6178; margin-top:0.3rem;">We extract meaningful keywords (≥3 chars) and show density & missing opportunities.</p>
+      </div>
+
+      <!-- results render here -->
+      <div id="resultsContainer" class="result-area" style="display:none;">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+          <h3 style="font-size:1.1rem;">📊 Keyword insights</h3>
+          <span class="badge" id="wordCountBadge">0 words</span>
+        </div>
+        <div class="metric-box">
+          <div class="metric-item"><span class="metric-value" id="totalKeywords">0</span><span class="metric-label">Unique keywords</span></div>
+          <div class="metric-item"><span class="metric-value" id="densityScore">0%</span><span class="metric-label">Top keyword density</span></div>
+        </div>
+        <div id="keywordDensityList" class="keyword-list"></div>
+        <hr>
+        <div><strong>💡 Suggested missing keywords (niche opportunities)</strong></div>
+        <div id="suggestedKeywords" class="keyword-list" style="margin-top:0.4rem;"></div>
+        <div style="font-size:0.8rem; color:#4a6178; margin-top:0.8rem;">* Add these to bullet points or A+ content to improve relevance.</div>
+      </div>
+    </section>
+
+    <!-- VISIBLE AD PLACEHOLDER (useful) -->
+    <div class="placeholder-ad" aria-label="Sponsored suggestion">
+      <span><span class="ad-badge">Ad</span> 🚀 Scale your Amazon business – <strong>Helium10</strong> (keyword research, listing optimizer)</span>
+      <span style="font-size:0.8rem; background:#dce6f0; padding:0.2rem 1rem; border-radius:40px;">sponsored</span>
+    </div>
+
+    <!-- AFFILIATE / RESOURCE PLACEHOLDER -->
+    <section class="affiliate-section" aria-label="Recommended tools for Amazon sellers">
+      <div>
+        <h3>📌 Seller resources</h3>
+        <p style="font-size:0.85rem; color:#3a4b5e;">Tools we trust for Amazon SEO & A+ content</p>
+      </div>
+      <div class="affiliate-links">
+        <a href="#" rel="nofollow sponsored" onclick="reportEvent('affiliate_click', {resource:'helium10'}); return false;">Helium10</a>
+        <a href="#" rel="nofollow sponsored" onclick="reportEvent('affiliate_click', {resource:'junglescout'}); return false;">Jungle Scout</a>
+        <a href="#" rel="nofollow sponsored" onclick="reportEvent('affiliate_click', {resource:'viral launch'}); return false;">Viral Launch</a>
+      </div>
+    </section>
+
+    <!-- PRIVACY NOTE & METRICS -->
+    <div class="privacy-note">
+      🔒 Privacy: Events may be counted anonymously for product improvement. No personal data collected.
+    </div>
+  </main>
+
+  <footer class="footer-small">
+    <span>Amazon Product Listing SEO Analyzer – for sellers who optimize. </span>
+    <span>📈 v1.0</span>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // ---------- privacy & metrics ----------
+    window.reportEvent = function(name, payload) {
+      if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 0) {
+        try {
+          const body = JSON.stringify({ event: name, payload: payload || {}, timestamp: Date.now() });
+          fetch(window.ORGANISM_METRICS_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: body,
+            keepalive: true
+          }).catch(() => {}); // silently fail
+        } catch (e) {}
+      }
+    };
+
+    // (optional) if endpoint is configured, we could fire a page view; but we keep minimal.
+
+    // ---------- core tool logic ----------
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const inputEl = document.getElementById('listingInput');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const totalKeywordsSpan = document.getElementById('totalKeywords');
+    const densityScoreSpan = document.getElementById('densityScore');
+    const keywordListEl = document.getElementById('keywordDensityList');
+    const suggestedKeywordsEl = document.getElementById('suggestedKeywords');
+    const wordCountBadge = document.getElementById('wordCountBadge');
+
+    // Niche keyword pool (amazon seo, listing, product optimization, a+ content, etc.)
+    const NICHE_KEYWORDS = [
+      'amazon seo', 'listing analyzer', 'amazon keyword tool', 'product optimization',
+      'a+ content', 'bullet points', 'product description', 'keywords', 'organic ranking',
+      'search terms', 'backend keywords', 'indexing', 'conversion rate', 'title optimization',
+      'stainless steel', 'water bottle', 'insulated', 'bpa free', 'leak proof', 'hiking',
+      'travel mug', 'thermos', '32oz', 'vacuum insulation', 'double wall', 'cold brew',
+      'eco friendly', 'reusable', 'straw lid', 'car cup', 'gym bottle', 'lunch box'
+    ]; // generic + some from example
+
+    function extractWords(text) {
+      if (!text) return [];
+      // split by non-alphabetic (keep hyphens? we keep words with letters and numbers, at least 2 chars)
+      const tokens = text.toLowerCase().match(/[a-z0-9][a-z0-9\-']{1,}/g) || [];
+      return tokens.filter(t => t.length >= 2);
+    }
+
+    function getKeywordDensity(wordsArray) {
+      const freq = {};
+      wordsArray.forEach(w => {
+        freq[w] = (freq[w] || 0) + 1;
+      });
+      const total = wordsArray.length;
+      const entries = Object.entries(freq).sort((a, b) => b[1] - a[1]);
+      return { freq, total, entries };
+    }
+
+    function analyzeListing(text) {
+      const words = extractWords(text);
+      const { freq, total, entries } = getKeywordDensity(words);
+      const uniqueCount = entries.length;
+      const topDensity = entries.length > 0 ? ((entries[0][1] / total) * 100).toFixed(1) : '0.0';
+
+      // build keyword tag list (top 20)
+      let densityHtml = '';
+      const top20 = entries.slice(0, 20);
+      top20.forEach(([word, count]) => {
+        const pct = ((count / total) * 100).toFixed(1);
+        densityHtml += `<span class="keyword-tag"><strong>${word}</strong> ${count} (${pct}%)</span>`;
+      });
+      if (top20.length === 0) densityHtml = '<span class="keyword-tag">No keywords found</span>';
+
+      // suggested missing niche keywords (not present in listing)
+      const listingWordsSet = new Set(words.map(w => w.toLowerCase()));
+      const missing = NICHE_KEYWORDS.filter(kw => {
+        const kwLower = kw.toLowerCase();
+        // check if any word in listing includes this phrase or vice versa (simple)
+        return !listingWordsSet.has(kwLower) && !words.some(w => w.includes(kwLower) || kwLower.includes(w));
+      }).slice(0, 12); // limit
+
+      let suggestHtml = '';
+      if (missing.length === 0) {
+        suggestHtml = '<span class="keyword-tag">✅ Great coverage! Try adding more specific long-tail.</span>';
+      } else {
+        missing.forEach(kw => {
+          suggestHtml += `<span class="keyword-tag">+ ${kw}</span>`;
+        });
+      }
+
+      return {
+        totalKeywords: uniqueCount,
+        densityScore: topDensity,
+        densityHtml,
+        suggestHtml,
+        wordCount: words.length
+      };
+    }
+
+    function renderResults(text) {
+      if (!text || text.trim().length === 0) {
+        resultsContainer.style.display = 'none';
+        return;
+      }
+      const analysis = analyzeListing(text);
+      totalKeywordsSpan.textContent = analysis.totalKeywords;
+      densityScoreSpan.textContent = analysis.densityScore + '%';
+      keywordListEl.innerHTML = analysis.densityHtml;
+      suggestedKeywordsEl.innerHTML = analysis.suggestHtml;
+      wordCountBadge.textContent = analysis.wordCount + ' words';
+      resultsContainer.style.display = 'block';
+    }
+
+    // event handlers
+    analyzeBtn.addEventListener('click', function() {
+      const text = inputEl.value;
+      if (!text.trim()) {
+        alert('Please paste your listing text (bullet points / description).');
+        return;
+      }
+      renderResults(text);
+      reportEvent('analyze_listing', { wordCount: text.split(/\s+/).filter(Boolean).length });
+    });
+
+    clearBtn.addEventListener('click', function() {
+      inputEl.value = '';
+      resultsContainer.style.display = 'none';
+      reportEvent('clear_input', {});
+    });
+
+    // optional: auto-run if there is default example? we don't auto-run on load, but we can for demo
+    // but we keep empty initially. For better UX, we can set example.
+    // (already placeholder in textarea)
+
+    // Also listen for pasted content? we keep manual.
+
+    // report page view (if endpoint configured)
+    reportEvent('page_view', { tool: 'Amazon Listing SEO Analyzer' });
+
+    // Expose reportEvent globally (already)
+  })();
+</script>
+
+<!-- small inline style for edge -->
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
